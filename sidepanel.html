@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Chat Analyst</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>🧠 Page Chat Analyst</h1>
+      <button id="settingsBtn" class="ghost">⚙️ API</button>
+    </header>
+
+    <section id="settings" class="settings hidden">
+      <label>Endpoint URL
+        <input id="endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+      </label>
+      <label>API Key
+        <input id="apiKey" type="password" placeholder="sk-..." />
+      </label>
+      <label>Model
+        <input id="model" type="text" placeholder="gpt-4o-mini" />
+      </label>
+      <button id="saveSettings">💾 Speichern</button>
+    </section>
+
+    <div id="status" class="status hidden"></div>
+
+    <main id="chatBox" class="chat-box">
+      <div class="message system">Lade zuerst die Seite und starte dann den Chat.</div>
+    </main>
+
+    <footer class="footer">
+      <textarea id="userInput" placeholder="Frage zur aktuellen Seite..." disabled></textarea>
+      <button id="sendBtn" disabled>➤</button>
+    </footer>
+
+    <div class="bottom-bar">
+      <button id="analyzeBtn" class="primary">📄 Seite analysieren</button>
+      <button id="saveTxtBtn" disabled>💾 TXT</button>
+      <button id="clearBtn">🗑️</button>
+    </div>
+
+    <script src="sidepanel.js" type="module"></script>
+  </body>
+</html>
